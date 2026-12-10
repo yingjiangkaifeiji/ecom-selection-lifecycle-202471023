@@ -1,0 +1,8 @@
+﻿文件,来源路径,项目路径,字节数,SHA256,结果
+products.csv,01_原始交付包_修订版/期末大作业交付包_24级电商（商务智能方向）班/24级电商（商务智能方向）班/01_题目素材包/题目G_跨境电商选品与商品生命周期分析助手/90_原始数据/products.csv,01_数据/原始数据/products.csv,4460,4212891bf4b4b8773a9449fabcb70d782ef03ba37092bf0ffb86f1654f543610,MATCH
+sales_daily.csv,01_原始交付包_修订版/期末大作业交付包_24级电商（商务智能方向）班/24级电商（商务智能方向）班/01_题目素材包/题目G_跨境电商选品与商品生命周期分析助手/90_原始数据/sales_daily.csv,01_数据/原始数据/sales_daily.csv,352327,03a8a5a1b46e1d8c54134edb22c051db8c6d1473b7cd00956326bde5d2dc0452,MATCH
+fx_rates.csv,01_原始交付包_修订版/期末大作业交付包_24级电商（商务智能方向）班/24级电商（商务智能方向）班/01_题目素材包/题目G_跨境电商选品与商品生命周期分析助手/90_原始数据/fx_rates.csv,01_数据/原始数据/fx_rates.csv,48013,e5c4cf640f8ad958039e469a08f3ccaec844a5b37ba9cce95ef72bc48367c787,MATCH
+inventory.csv,01_原始交付包_修订版/期末大作业交付包_24级电商（商务智能方向）班/24级电商（商务智能方向）班/01_题目素材包/题目G_跨境电商选品与商品生命周期分析助手/90_原始数据/inventory.csv,01_数据/原始数据/inventory.csv,17135,a9fd1d50cd69ecc673cab9a25e2d29c477671f9874ebe7a46d74e0b83cb810b3,MATCH
+returns.csv,01_原始交付包_修订版/期末大作业交付包_24级电商（商务智能方向）班/24级电商（商务智能方向）班/01_题目素材包/题目G_跨境电商选品与商品生命周期分析助手/90_原始数据/returns.csv,01_数据/原始数据/returns.csv,21977,0bdec434639f096f0e18378a2a97eea9ca83ce5aa13af6bf8d3d6635dadc8454,MATCH
+sales_daily_tiktok_ext.csv,01_原始交付包_修订版/期末大作业交付包_24级电商（商务智能方向）班/24级电商（商务智能方向）班/02_教师分阶段发放/题目G_第三步增量数据/sales_daily_tiktok_ext.csv,01_数据/原始数据/sales_daily_tiktok_ext.csv,61275,8f50020258dea7da2192ce2ce34f22d420cecf54f49e56873dc355e61019b996,MATCH
+fx_rates_ext.csv,01_原始交付包_修订版/期末大作业交付包_24级电商（商务智能方向）班/24级电商（商务智能方向）班/02_教师分阶段发放/题目G_第三步增量数据/fx_rates_ext.csv,01_数据/原始数据/fx_rates_ext.csv,6244,5b4b97662135d46612b7a61e560398ca6c28f1a24098119bb5f85d74ea08062c,MATCH
