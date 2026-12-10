@@ -1,0 +1,6 @@
+﻿平台,品类,商品标题,价格原币,币种,价格_CNY,评分,评价数,URL,采集时间,备注
+Amazon-US,健身器材,Adjustable Dumbbell Set 20/35/45/55/70/90 lbs,69.98,USD,485.48,4.3,728.0,https://amazon.com/s?k=dumber%20set,2026-12-10 21:16,公开搜索页；价格随地区/时间变化，仅作价格带对照
+Amazon-US,宠物用品,Pet Grooming Glove with 255 Silicone Tips (1 pair),10.75,USD,74.58,4.2,83000.0,https://theinventory.com/pet-hair-removal-glove-with-255-silicone-tips-for-dogs-cats-1-pair-blue-2-in-1-d-504d8f9e,2026-12-10 21:16,第三方导购页引用 Amazon 价/评，未登录 Amazon 复核
+Amazon-US,户外露营,Aimisin Folding Storage Camping Box with Table,32.99,USD,228.86,4.2,4.0,https://www.amazon.com/dp/B0DDBVW1KS,2026-12-10 21:12,Amazon 公开 listing；评分样本少
+Shopee-SG,家居收纳,Easyhome.sg XM Storage Shelves (Kitchen/Bathroom/Storeroom Rack),17.50—78.90,SGD,263.56,4.9,,https://shopee.sg/Easyhome.sg-XM-Storage-Shelves-(Kitchen-Bathroom-Storeroom-Rack-Home-Organiser-)-i.7595687.879550641,2026-12-10 21:12,价格区间，按中值 48.20 SGD 折算；评价数未在摘要显示
+Shopee-SG,厨房小电,The Furniture Store Space Saving Kitchen Sink Rack,19.90—29.90,SGD,136.15,4.8,,https://shopee.sg/amp/The-Furniture-Store-Space-Saving-Kitchen-Sink-Rack-In-Shelf-Rack-Microwave-Rack-i.299742.1953337941,2026-12-10 21:12,价格区间，按中值 24.90 SGD 折算；评价数未在摘要显示

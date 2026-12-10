@@ -1,0 +1,150 @@
+{
+  "raw_rows": {
+    "products": 61,
+    "sales_daily": 5772,
+    "fx_rates": 2097,
+    "inventory": 720,
+    "returns": 402,
+    "sales_daily_tiktok_ext": 953,
+    "fx_rates_ext": 270
+  },
+  "keys": {
+    "products_unique": 61,
+    "sales_unique": 5772,
+    "returns_unique": 402,
+    "fx_unique_date_currency": 2097,
+    "inventory_unique_sku_date": 720
+  },
+  "returns_linkable": 402,
+  "alias": {
+    "rule": "名称、成本、标准售价、品类四项一致，且编码仅差 B 后缀",
+    "raw_skus": 61,
+    "std_skus": 60,
+    "mapping": {
+      "P005B": "P005"
+    }
+  },
+  "fx_missing_sales": 0,
+  "revenue_formula_diff": 2.2737367544323206e-13,
+  "zero_unit_rows": 62,
+  "negative_unit_rows": 0,
+  "returns_cap": {
+    "raw_units": 2859.0,
+    "capped_units": 2806.0,
+    "excess_units": 53.0,
+    "capped_sale_ids": 11,
+    "capped_examples": [
+      {
+        "sale_id": "S001026",
+        "units": 24,
+        "return_units_raw": 40,
+        "return_units_capped": 24.0
+      },
+      {
+        "sale_id": "S005159",
+        "units": 24,
+        "return_units_raw": 31,
+        "return_units_capped": 24.0
+      },
+      {
+        "sale_id": "S003174",
+        "units": 24,
+        "return_units_raw": 27,
+        "return_units_capped": 24.0
+      },
+      {
+        "sale_id": "S004761",
+        "units": 13,
+        "return_units_raw": 22,
+        "return_units_capped": 13.0
+      },
+      {
+        "sale_id": "S004045",
+        "units": 12,
+        "return_units_raw": 20,
+        "return_units_capped": 12.0
+      },
+      {
+        "sale_id": "S000544",
+        "units": 9,
+        "return_units_raw": 14,
+        "return_units_capped": 9.0
+      },
+      {
+        "sale_id": "S005578",
+        "units": 5,
+        "return_units_raw": 6,
+        "return_units_capped": 5.0
+      },
+      {
+        "sale_id": "S000764",
+        "units": 2,
+        "return_units_raw": 3,
+        "return_units_capped": 2.0
+      }
+    ]
+  },
+  "reason_counts_raw": {
+    "物流损坏": 88,
+    "重复下单": 82,
+    "不喜欢": 82,
+    "尺码": 76,
+    "质量": 72,
+    "七天无理由": 1,
+    "质量问题": 1
+  },
+  "reason_counts_std": {
+    "物流损坏": 88,
+    "不喜欢": 83,
+    "重复下单": 82,
+    "尺码": 76,
+    "质量": 73
+  },
+  "return_month_vs_order_month_cross": 270,
+  "return_date_max": "2026-12-31",
+  "order_date_max": "2026-11-29",
+  "inventory_coverage": {
+    "snapshot_date": "2026-11-22",
+    "skus_with_snapshot": 40,
+    "skus_missing": 20,
+    "missing_pids": [
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048",
+      "P049",
+      "P050",
+      "P051",
+      "P052",
+      "P053",
+      "P054",
+      "P055",
+      "P056",
+      "P057",
+      "P058",
+      "P059",
+      "P060"
+    ]
+  },
+  "ext": {
+    "rows": 953,
+    "date_min": "2026-12-01",
+    "date_max": "2027-02-28",
+    "platforms": {
+      "TikTokShop-UK": 953
+    },
+    "gmv_cny": 3440459.7544609997
+  },
+  "gbp_2027_01": {
+    "min": 9.1,
+    "max": 10.101,
+    "first": 9.1,
+    "last": 10.101,
+    "change_pct": 0.1100000000000001
+  },
+  "gbp_dec_2026_last": 9.1
+}

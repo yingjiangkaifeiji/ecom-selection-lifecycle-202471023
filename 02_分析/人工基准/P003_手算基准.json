@@ -1,0 +1,42 @@
+{
+  "slice": "P003 / Amazon-US / 2025-09",
+  "sales_rows": 9,
+  "units": 149,
+  "revenue_local_usd": 5731.31,
+  "gmv_cny_orderdate": 41359.75,
+  "ad_local_usd": 602.52,
+  "ad_cny": 4351.35,
+  "ad_share": 0.105207,
+  "month_end_rate": 7.237,
+  "gmv_cny_monthend": 41477.49,
+  "monthend_diff": 117.74,
+  "refund_units_returnmonth_sep": 0.0,
+  "refund_rate_returnmonth_sep": 0.0,
+  "refund_units_ordermonth": 3.0,
+  "refund_rate_ordermonth": 0.020134,
+  "refund_cny_ordermonth": 862.83,
+  "refund_amount_rate_ordermonth": 0.020861,
+  "return_rows": 2,
+  "return_detail": [
+    {
+      "return_id": "R0401",
+      "sale_id": "S005765",
+      "order_date": "2025-09-06",
+      "return_date": "2025-10-11",
+      "units": 2,
+      "units_capped": 2.0,
+      "reason_std": "不喜欢",
+      "refund_cny": 610.46876
+    },
+    {
+      "return_id": "R0402",
+      "sale_id": "S005768",
+      "order_date": "2025-09-15",
+      "return_date": "2025-10-12",
+      "units": 1,
+      "units_capped": 1.0,
+      "reason_std": "质量",
+      "refund_cny": 252.35658
+    }
+  ]
+}

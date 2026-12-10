@@ -1,0 +1,32 @@
+{
+  "total": 143,
+  "passed": 143,
+  "failed": 0,
+  "by_category": {
+    "可重跑": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "数字": {
+      "total": 61,
+      "passed": 61,
+      "failed": 0
+    },
+    "文件": {
+      "total": 42,
+      "passed": 42,
+      "failed": 0
+    },
+    "版式": {
+      "total": 25,
+      "passed": 25,
+      "failed": 0
+    },
+    "看板": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    }
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "common_ad_share": 0.061878022077417896,
+  "platform_original_margin": {
+    "Shopee-SG": 0.5320883427537682,
+    "Amazon-US": 0.5168409023564969,
+    "TikTokShop-UK": 0.5008153850446315
+  },
+  "platform_common_margin": {
+    "Shopee-SG": 0.5165832389217423,
+    "Amazon-US": 0.51669990403854,
+    "TikTokShop-UK": 0.5163624626926127
+  },
+  "original_gap_pp": 3.127295770913663,
+  "common_gap_pp": 0.03374413459273917,
+  "price_band": [
+    {
+      "price_band": "<50元",
+      "gmv": 98212.904785,
+      "net_gmv": 95436.725058,
+      "ad": 29639.931752,
+      "cogs": 47575.86,
+      "contrib": 18220.933306,
+      "units": 2602,
+      "refund_units": 78.0,
+      "refund_cny": 2776.179727,
+      "margin": 0.1909216110981024,
+      "ad_share": 0.30179263933681033,
+      "refund_rate_units": 0.02997694081475788,
+      "refund_rate_amount": 0.028266954664230685
+    },
+    {
+      "price_band": "50—100元",
+      "gmv": 978965.909576,
+      "net_gmv": 937335.290078,
+      "ad": 138870.105617,
+      "cogs": 415700.36,
+      "contrib": 382764.824461,
+      "units": 12438,
+      "refund_units": 538.0,
+      "refund_cny": 41630.619498,
+      "margin": 0.4083542234168398,
+      "ad_share": 0.14185387280456582,
+      "refund_rate_units": 0.04325454253095353,
+      "refund_rate_amount": 0.04252509621712021
+    },
+    {
+      "price_band": "100—200元",
+      "gmv": 4220495.610166,
+      "net_gmv": 4058618.775695,
+      "ad": 325799.087759,
+      "cogs": 1803692.06,
+      "contrib": 1929127.627936,
+      "units": 28748,
+      "refund_units": 1104.0,
+      "refund_cny": 161876.834471,
+      "margin": 0.47531629220476745,
+      "ad_share": 0.07719450933066738,
+      "refund_rate_units": 0.038402671490190624,
+      "refund_rate_amount": 0.03835493492306537
+    },
+    {
+      "price_band": "200元以上",
+      "gmv": 8088629.828842,
+      "net_gmv": 7810684.964113,
+      "ad": 334008.904997,
+      "cogs": 3142243.39,
+      "contrib": 4334432.669116,
+      "units": 30550,
+      "refund_units": 1086.0,
+      "refund_cny": 277944.864729,
+      "margin": 0.5549363069988098,
+      "ad_share": 0.04129363218057143,
+      "refund_rate_units": 0.035548281505728314,
+      "refund_rate_amount": 0.03436241620773882
+    }
+  ],
+  "stopped": {
+    "n": 5,
+    "gmv": 1080784.401179,
+    "contrib": 518879.972246,
+    "gmv_share": 0.08073807234039176,
+    "contrib_share": 0.07785676143250721,
+    "items": [
+      {
+        "product_id_std": "P022",
+        "product_name": "商品家居收纳-22",
+        "category": "家居收纳",
+        "gmv": 316847.584552,
+        "contrib": 166794.110227,
+        "margin": 0.5805352064028898,
+        "stage": "成长"
+      },
+      {
+        "product_id_std": "P033",
+        "product_name": "商品厨房小电-33",
+        "category": "厨房小电",
+        "gmv": 282536.395059,
+        "contrib": 141462.32422900002,
+        "margin": 0.5163899953092969,
+        "stage": "成熟"
+      },
+      {
+        "product_id_std": "P011",
+        "product_name": "商品户外露营-11",
+        "category": "户外露营",
+        "gmv": 289134.861189,
+        "contrib": 128073.649893,
+        "margin": 0.45667960249521006,
+        "stage": "成熟"
+      },
+      {
+        "product_id_std": "P044",
+        "product_name": "商品宠物用品-44",
+        "category": "宠物用品",
+        "gmv": 145884.174034,
+        "contrib": 71701.26157100001,
+        "margin": 0.5063788355467294,
+        "stage": "成熟"
+      },
+      {
+        "product_id_std": "P055",
+        "product_name": "商品健身器材-55",
+        "category": "健身器材",
+        "gmv": 46381.386345,
+        "contrib": 10848.626326000001,
+        "margin": 0.2374819107717421,
+        "stage": "成长"
+      }
+    ]
+  },
+  "growth_recovery": {
+    "growth_n": 15,
+    "recovery_n": 3,
+    "recovery_share": 0.2,
+    "true_growth_n": 12,
+    "growth_list": [
+      {
+        "product_id_std": "P002",
+        "growth_ratio": 1.4146,
+        "last3_vs_first6": 1.0741,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P006",
+        "growth_ratio": 1.2128,
+        "last3_vs_first6": 1.1372,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P008",
+        "growth_ratio": 1.9478,
+        "last3_vs_first6": 1.6115,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P019",
+        "growth_ratio": 2.3175,
+        "last3_vs_first6": 2.3837,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P021",
+        "growth_ratio": 2.05,
+        "last3_vs_first6": 1.6864,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P022",
+        "growth_ratio": 1.6911,
+        "last3_vs_first6": 0.8851,
+        "is_recovery": true
+      },
+      {
+        "product_id_std": "P023",
+        "growth_ratio": 1.2457,
+        "last3_vs_first6": 1.4414,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P035",
+        "growth_ratio": 1.483,
+        "last3_vs_first6": 0.8737,
+        "is_recovery": true
+      },
+      {
+        "product_id_std": "P043",
+        "growth_ratio": 1.3761,
+        "last3_vs_first6": 1.61,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P045",
+        "growth_ratio": 2.2473,
+        "last3_vs_first6": 0.8763,
+        "is_recovery": true
+      },
+      {
+        "product_id_std": "P051",
+        "growth_ratio": 1.763,
+        "last3_vs_first6": 1.2559,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P053",
+        "growth_ratio": 1.2318,
+        "last3_vs_first6": 1.1834,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P055",
+        "growth_ratio": 1.562,
+        "last3_vs_first6": 1.0647,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P057",
+        "growth_ratio": 2.0,
+        "last3_vs_first6": 1.3561,
+        "is_recovery": false
+      },
+      {
+        "product_id_std": "P060",
+        "growth_ratio": 1.4847,
+        "last3_vs_first6": 1.5414,
+        "is_recovery": false
+      }
+    ]
+  },
+  "concentration": {
+    "top10_contrib_share": 0.3433578981668764,
+    "top10_gmv_share": 0.2849927793312975,
+    "bottom20_contrib_share": 0.1431368625785433,
+    "bottom20_gmv_share": 0.1727036753361677,
+    "negative_contrib_skus": 0
+  },
+  "reason": [
+    {
+      "reason_std": "物流损坏",
+      "units": 677.3222222222222,
+      "refund_cny": 104598.01502653334,
+      "rows": 88,
+      "units_share": 0.24138354320107705,
+      "amount_share": 0.21600962224806777
+    },
+    {
+      "reason_std": "不喜欢",
+      "units": 600.6295210166178,
+      "refund_cny": 103101.85390444721,
+      "rows": 83,
+      "units_share": 0.21405186066165993,
+      "amount_share": 0.21291983895990418
+    },
+    {
+      "reason_std": "重复下单",
+      "units": 545.1129032258065,
+      "refund_cny": 101437.67260087097,
+      "rows": 82,
+      "units_share": 0.19426689352309567,
+      "amount_share": 0.2094830703496527
+    },
+    {
+      "reason_std": "质量",
+      "units": 502.14444444444445,
+      "refund_cny": 87074.29682696667,
+      "rows": 73,
+      "units_share": 0.17895382909638077,
+      "amount_share": 0.17982067786217507
+    },
+    {
+      "reason_std": "尺码",
+      "units": 480.7909090909091,
+      "refund_cny": 88016.66006618182,
+      "rows": 76,
+      "units_share": 0.17134387351778657,
+      "amount_share": 0.1817667905802003
+    }
+  ],
+  "full_platform": [
+    {
+      "platform": "TikTokShop-UK",
+      "gmv": 7930167.973741,
+      "net_gmv": 7753223.246572,
+      "ad": 674578.823376,
+      "cogs": 3150312.27,
+      "contrib": 3928332.153196,
+      "units": 43358,
+      "refund_units": 975.0,
+      "refund_cny": 176944.727169,
+      "margin": 0.5066708423406829,
+      "ad_share": 0.08506488457870236,
+      "refund_rate_units": 0.022487199594077217,
+      "refund_rate_amount": 0.022312859923637605,
+      "ad_common": 545760.673686877,
+      "contrib_common": 4057150.3028851226,
+      "margin_common": 0.5232856289387702
+    },
+    {
+      "platform": "Shopee-SG",
+      "gmv": 4429489.329432,
+      "net_gmv": 4285299.280682,
+      "ad": 207644.02822,
+      "cogs": 1797497.46,
+      "contrib": 2280157.792462,
+      "units": 24840,
+      "refund_units": 883.0,
+      "refund_cny": 144190.04875,
+      "margin": 0.5320883427537682,
+      "ad_share": 0.04687764497823646,
+      "refund_rate_units": 0.0355475040257649,
+      "refund_rate_amount": 0.03255229621887128,
+      "ad_common": 304841.09397486463,
+      "contrib_common": 2182960.726707136,
+      "margin_common": 0.5094068310579513
+    },
+    {
+      "platform": "Amazon-US",
+      "gmv": 4467106.7046570005,
+      "net_gmv": 4304012.982151,
+      "ad": 275808.868702,
+      "cogs": 1803714.16,
+      "contrib": 2224489.953449,
+      "units": 24470,
+      "refund_units": 948.0,
+      "refund_cny": 163093.722506,
+      "margin": 0.5168409023564969,
+      "ad_share": 0.06174217159721452,
+      "refund_rate_units": 0.03874131589701676,
+      "refund_rate_amount": 0.036509923153609306,
+      "ad_common": 307429.9526362585,
+      "contrib_common": 2192868.869514741,
+      "margin_common": 0.5094940183983412
+    }
+  ],
+  "full_price_band": [
+    {
+      "price_band": "<50元",
+      "gmv": 121383.403591,
+      "net_gmv": 118607.223864,
+      "ad": 31910.203253,
+      "cogs": 58194.08,
+      "contrib": 28502.940610999998,
+      "units": 3204,
+      "refund_units": 78.0,
+      "refund_cny": 2776.179727,
+      "margin": 0.24031369829280097,
+      "ad_share": 0.26288769559075037,
+      "refund_rate_units": 0.024344569288389514,
+      "refund_rate_amount": 0.02287116397192409
+    },
+    {
+      "price_band": "50—100元",
+      "gmv": 1210300.692596,
+      "net_gmv": 1168670.073098,
+      "ad": 160927.410846,
+      "cogs": 514081.26,
+      "contrib": 493661.402252,
+      "units": 15278,
+      "refund_units": 538.0,
+      "refund_cny": 41630.619498,
+      "margin": 0.42241297489835145,
+      "ad_share": 0.132964817611418,
+      "refund_rate_units": 0.03521403325042545,
+      "refund_rate_amount": 0.034396922808253204
+    },
+    {
+      "price_band": "100—200元",
+      "gmv": 5250782.070679,
+      "net_gmv": 5088905.236208,
+      "ad": 422828.896322,
+      "cogs": 2228203.3,
+      "contrib": 2437873.039886,
+      "units": 35768,
+      "refund_units": 1104.0,
+      "refund_cny": 161876.834471,
+      "margin": 0.4790564820386756,
+      "ad_share": 0.08052684164576694,
+      "refund_rate_units": 0.03086557817043167,
+      "refund_rate_amount": 0.030829090274940144
+    },
+    {
+      "price_band": "200元以上",
+      "gmv": 10244297.840964,
+      "net_gmv": 9966352.976235,
+      "ad": 542365.209877,
+      "cogs": 3951045.25,
+      "contrib": 5472942.516358,
+      "units": 38418,
+      "refund_units": 1086.0,
+      "refund_cny": 277944.864729,
+      "margin": 0.5491419508629043,
+      "ad_share": 0.052943131710622225,
+      "refund_rate_units": 0.02826799937529283,
+      "refund_rate_amount": 0.027131665736774897
+    }
+  ],
+  "stage_changes_v2": 43,
+  "full_common_gap_pp": 1.3878797880818916,
+  "full_original_gap_pp": 2.5417500413085214,
+  "stopped_v2": {
+    "gmv": 1319000.577506,
+    "contrib": 642889.355676,
+    "gmv_share": 0.0783870610470456,
+    "contrib_share": 0.07623513436147025
+  }
+}
