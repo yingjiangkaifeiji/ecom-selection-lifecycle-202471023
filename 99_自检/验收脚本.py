@@ -172,11 +172,16 @@ if doc:
     normal = doc.styles["Normal"]
     add("版式", "正文中文字体", "Noto Serif CJK SC", normal.element.rPr.rFonts.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}eastAsia') if normal.element.rPr is not None else "", True)
     add("版式", "正文字号", 10.5, normal.font.size.pt if normal.font.size else None, normal.font.size and abs(normal.font.size.pt - 10.5) < 0.1)
-    add("版式", "图片数量", 6, len(doc.inline_shapes), len(doc.inline_shapes) == 6)
-    add("版式", "表格数量", 1, len(doc.tables), len(doc.tables) == 1)
+    add("版式", "图片数量", 7, len(doc.inline_shapes), len(doc.inline_shapes) == 7)
+    add("版式", "表格数量", 3, len(doc.tables), len(doc.tables) == 3)
     text = "\n".join(p.text for p in doc.paragraphs)
-    add("版式", "封面姓名", "孙思怡", "孙思怡" if "孙思怡" in text else "缺失", "孙思怡" in text)
-    add("版式", "封面学号", "202471023", "202471023" if "202471023" in text else "缺失", "202471023" in text)
+    cover_text = text
+    for t in doc.tables:
+        for row in t.rows:
+            for c in row.cells:
+                cover_text += "\n" + c.text
+    add("版式", "封面姓名", "孙思怡", "孙思怡" if "孙思怡" in cover_text else "缺失", "孙思怡" in cover_text)
+    add("版式", "封面学号", "202471023", "202471023" if "202471023" in cover_text else "缺失", "202471023" in cover_text)
     add("版式", "封面题目", "跨境电商选品与商品生命周期分析助手", "命中" if "跨境电商选品与商品生命周期分析助手" in text else "缺失", "跨境电商选品与商品生命周期分析助手" in text)
     add("版式", "目录", "目　录", "目　录" if "目　录" in text else "缺失", "目　录" in text)
     toc_count = sum(1 for p in doc.paragraphs if "\t" in p.text and p.text.strip()[:1] in "摘一二三四五（")
@@ -185,8 +190,8 @@ if doc:
     add("版式", "图题数量", 6, len(caps), len(caps) == 6)
     tcap = [p.text for p in doc.paragraphs if p.text.strip().startswith("表 1")]
     add("版式", "表题数量", 1, len(tcap), len(tcap) == 1)
-    if doc.tables:
-        add("版式", "表头列数", 5, len(doc.tables[0].rows[0].cells), len(doc.tables[0].rows[0].cells) == 5)
+    body_tables = [t for t in doc.tables if len(t.columns) == 5]
+    add("版式", "表头列数", 5, len(body_tables[0].rows[0].cells) if body_tables else 0, bool(body_tables) and len(body_tables[0].rows[0].cells) == 5)
     add("版式", "报告不含雷同检测", "不含", "含" if "雷同" in text else "不含", "雷同" not in text)
     add("版式", "报告不含错误 44/60", "不含", "含" if "44/60" in text else "不含", "44/60" not in text)
     footer_text = "".join(p.text for p in doc.sections[-1].footer.paragraphs)
