@@ -272,13 +272,13 @@ def cell_bottom_border(cell, color="000000", sz=6):
 
 
 def cover_cell_text(cell, text, size=12.5, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER,
-                    color=RGBColor(0, 0, 0), font=BODY_FONT):
+                    color=RGBColor(0, 0, 0), font=BODY_FONT, after=0):
     cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
     cell.text = ""
     p = cell.paragraphs[0]
     p.alignment = align
     p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.space_after = Pt(after)
     p.paragraph_format.line_spacing = 1.0
     r = p.add_run(text)
     set_run_font(r, font, size, bold, color)
@@ -307,67 +307,56 @@ def cover(doc):
     # 校名
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_before = Pt(18)
     p.paragraph_format.space_after = Pt(8)
     logo = OUT / "素材" / "校名.png"
     if logo.exists():
-        p.add_run().add_picture(str(logo), width=Cm(7.4))
+        p.add_run().add_picture(str(logo), width=Cm(11.6))
 
     # 学年
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(20)
-    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.space_before = Pt(26)
+    p.paragraph_format.space_after = Pt(14)
     r = p.add_run("2026—2027 学年（1）学期")
-    set_run_font(r, BODY_FONT, 15, False, RGBColor(0, 0, 0))
+    set_run_font(r, BODY_FONT, 15.5, True, RGBColor(0, 0, 0))
 
     # 大作业名称
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(14)
-    p.paragraph_format.space_after = Pt(13)
-    p.paragraph_format.line_spacing = 1.15
-    r = p.add_run("大作业名称：")
-    set_run_font(r, BODY_FONT, 13.5, True, RGBColor(0, 0, 0))
-    r = p.add_run("题目 G 跨境电商选品与商品生命周期分析助手")
-    set_run_font(r, BODY_FONT, 13.5, True, RGBColor(0, 0, 0))
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(38)
+    r = p.add_run("大作业名称：题目 G 跨境电商选品与商品生命周期分析助手")
+    set_run_font(r, BODY_FONT, 15, True, RGBColor(0, 0, 0))
 
     # 学生信息
     info = [
-        ("姓　　名：", "孙思怡"),
-        ("年　　级：", "24 级"),
-        ("专业班级：", "24 级电商（商务智能方向）班"),
-        ("学　　号：", "202471023"),
+        ("姓    名：", "孙思怡"),
+        ("年    级：", "24级"),
+        ("专业班级：", "24级电商（商务智能方向）班"),
+        ("学    号：", "202471023"),
         ("指导教师：", "孙智广"),
     ]
     table = doc.add_table(rows=len(info), cols=2)
-    table.alignment = WD_TABLE_ALIGNMENT.LEFT
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
     no_table_borders(table)
-    table_left_indent(table, 3.8)
-    widths = [Cm(2.8), Cm(8.0)]
+    widths = [Cm(8.3), Cm(8.3)]
     for idx, w in enumerate(widths):
         table.columns[idx].width = w
-    set_table_width(table, 10.8)
-    for row in table.rows:
-        row.height = Cm(1.25)
-        row.height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
-        for idx, w in enumerate(widths):
-            row.cells[idx].width = w
+    set_table_width(table, 16.6)
     for ri, (label, value) in enumerate(info):
         lc, vc = table.cell(ri, 0), table.cell(ri, 1)
-        cover_cell_text(lc, label, 13.5, False, WD_ALIGN_PARAGRAPH.RIGHT)
-        cover_cell_text(vc, value, 13.5, False, WD_ALIGN_PARAGRAPH.LEFT)
-        vc.paragraphs[0].paragraph_format.left_indent = Cm(0.0)
+        cover_cell_text(lc, label, 13.5, False, WD_ALIGN_PARAGRAPH.RIGHT, after=7)
+        cover_cell_text(vc, value, 13.5, False, WD_ALIGN_PARAGRAPH.LEFT, after=7)
         cell_bottom_border(vc, "000000", 6)
 
-    # 评分标准表
+    # 表格前空段
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(38)
-    p.paragraph_format.space_after = Pt(2)
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    # 用空段落只承担间距，不显示文字
+    p.paragraph_format.space_before = Pt(14)
+    p.paragraph_format.space_after = Pt(0)
 
+    # 评分标准表
     rows = [
         ("数据/文档预处理", "15"),
         ("规则/口径设计", "15"),
@@ -380,46 +369,44 @@ def cover(doc):
     rubric.alignment = WD_TABLE_ALIGNMENT.CENTER
     rubric.autofit = False
     set_table_borders(rubric, "000000", 6)
-    widths = [Cm(6.2), Cm(3.4), Cm(3.2), Cm(3.2)]
+    widths = [Cm(5.8), Cm(3.2), Cm(3.2), Cm(3.6)]
     for idx, w in enumerate(widths):
         rubric.columns[idx].width = w
-    set_table_width(rubric, 16.0)
+    set_table_width(rubric, 15.8)
     for row in rubric.rows:
-        row.height = Cm(0.681)
+        row.height = Cm(0.92)
         row.height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
         for idx, w in enumerate(widths):
             row.cells[idx].width = w
     headers = ["评分标准", "各项标准满分", "学生得分", "总分"]
     for ci, text in enumerate(headers):
-        cover_cell_text(rubric.cell(0, ci), text, 9.5, True)
+        cover_cell_text(rubric.cell(0, ci), text, 10.5, True)
     for ri, (name, score) in enumerate(rows, start=1):
-        cover_cell_text(rubric.cell(ri, 0), name, 9.0, False)
-        cover_cell_text(rubric.cell(ri, 1), score, 9.0, False)
-        cover_cell_text(rubric.cell(ri, 2), "", 9.0, False)
-    # 总分列纵向合并（表头 + 6 个评分项）
+        cover_cell_text(rubric.cell(ri, 0), name, 10.0, False)
+        cover_cell_text(rubric.cell(ri, 1), score, 10.0, False)
+        cover_cell_text(rubric.cell(ri, 2), "", 10.0, False)
+    # 总分列纵向合并（表头 + 6 个评分项 + 备注行）
     total_cell = rubric.cell(0, 3)
-    for ri in range(1, len(rows) + 1):
+    for ri in range(1, len(rows) + 2):
         total_cell = total_cell.merge(rubric.cell(ri, 3))
-    cover_cell_text(total_cell, "总分", 9.5, True)
+    cover_cell_text(total_cell, "总分", 10.5, True)
     total_cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
     total_cell.paragraphs[0].paragraph_format.space_before = Pt(2)
 
-    # 备注行合并
+    # 备注行：第 1 格“备注”，第 2/3 格写说明，第 4 格属于总分合并列
     note_row = len(rows) + 1
-    note_cell = rubric.cell(note_row, 0)
-    for ci in range(1, 4):
-        note_cell = note_cell.merge(rubric.cell(note_row, ci))
-    cover_cell_text(note_cell, "备注：如有大段抄袭或雷同文章均为不合格", 9.0, True, WD_ALIGN_PARAGRAPH.LEFT)
-    note_cell.paragraphs[0].paragraph_format.left_indent = Cm(0.12)
+    cover_cell_text(rubric.cell(note_row, 0), "备注", 10.0, False)
+    note_text = "如有大段抄袭\n或雷同文章均\n为不合格"
+    cover_cell_text(rubric.cell(note_row, 1), note_text, 9.0, False)
+    cover_cell_text(rubric.cell(note_row, 2), note_text, 9.0, False)
 
     # 表下注
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(8)
+    p.paragraph_format.space_before = Pt(3)
     p.paragraph_format.space_after = Pt(0)
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p.paragraph_format.left_indent = Cm(0.1)
     r = p.add_run("注：评分标准和各项标准满分仅供教师参考")
-    set_run_font(r, BODY_FONT, 9.0, False, RGBColor(0, 0, 0))
+    set_run_font(r, BODY_FONT, 8.0, False, RGBColor(0, 0, 0))
 
 
 TOC_ENTRIES = [
@@ -609,10 +596,10 @@ def setup_doc():
     sec = doc.sections[0]
     sec.page_width = Cm(21.0)
     sec.page_height = Cm(29.7)
-    sec.top_margin = Cm(2.20)
-    sec.bottom_margin = Cm(2.20)
-    sec.left_margin = Cm(2.50)
-    sec.right_margin = Cm(2.50)
+    sec.top_margin = Cm(2.00)
+    sec.bottom_margin = Cm(1.90)
+    sec.left_margin = Cm(2.20)
+    sec.right_margin = Cm(2.20)
     sec.header_distance = Cm(1.15)
     sec.footer_distance = Cm(1.10)
 
