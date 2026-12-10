@@ -284,34 +284,53 @@ def cover_cell_text(cell, text, size=12.5, bold=False, align=WD_ALIGN_PARAGRAPH.
     set_run_font(r, font, size, bold, color)
 
 
+def table_left_indent(table, cm):
+    tblPr = table._tbl.tblPr
+    ind = OxmlElement("w:tblInd")
+    ind.set(qn("w:w"), str(int(cm * 567)))
+    ind.set(qn("w:type"), "dxa")
+    tblPr.append(ind)
+
+
+def set_table_width(table, cm):
+    tblPr = table._tbl.tblPr
+    tblW = tblPr.first_child_found_in("w:tblW")
+    if tblW is None:
+        tblW = OxmlElement("w:tblW")
+        tblPr.append(tblW)
+    tblW.set(qn("w:w"), str(int(cm * 567)))
+    tblW.set(qn("w:type"), "dxa")
+
+
 def cover(doc):
     """按学院大作业封面模板排版：校名、学年、题目、学生信息、评分标准表。"""
     # 校名
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(2)
-    p.paragraph_format.space_after = Pt(12)
+    p.paragraph_format.space_after = Pt(8)
     logo = OUT / "素材" / "校名.png"
     if logo.exists():
-        p.add_run().add_picture(str(logo), width=Cm(6.4))
+        p.add_run().add_picture(str(logo), width=Cm(7.4))
 
     # 学年
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(14)
-    p.paragraph_format.space_after = Pt(8)
+    p.paragraph_format.space_before = Pt(20)
+    p.paragraph_format.space_after = Pt(0)
     r = p.add_run("2026—2027 学年（1）学期")
     set_run_font(r, BODY_FONT, 15, False, RGBColor(0, 0, 0))
 
     # 大作业名称
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(2)
-    p.paragraph_format.space_after = Pt(12)
+    p.paragraph_format.space_before = Pt(14)
+    p.paragraph_format.space_after = Pt(13)
+    p.paragraph_format.line_spacing = 1.15
     r = p.add_run("大作业名称：")
-    set_run_font(r, BODY_FONT, 12.5, True, RGBColor(0, 0, 0))
+    set_run_font(r, BODY_FONT, 13.5, True, RGBColor(0, 0, 0))
     r = p.add_run("题目 G 跨境电商选品与商品生命周期分析助手")
-    set_run_font(r, BODY_FONT, 12.5, True, RGBColor(0, 0, 0))
+    set_run_font(r, BODY_FONT, 13.5, True, RGBColor(0, 0, 0))
 
     # 学生信息
     info = [
@@ -322,25 +341,29 @@ def cover(doc):
         ("指导教师：", "孙智广"),
     ]
     table = doc.add_table(rows=len(info), cols=2)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.alignment = WD_TABLE_ALIGNMENT.LEFT
     table.autofit = False
     no_table_borders(table)
-    widths = [Cm(4.5), Cm(8.6)]
+    table_left_indent(table, 3.8)
+    widths = [Cm(2.8), Cm(8.0)]
+    for idx, w in enumerate(widths):
+        table.columns[idx].width = w
+    set_table_width(table, 10.8)
     for row in table.rows:
-        row.height = Cm(1.0)
+        row.height = Cm(1.25)
         row.height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
         for idx, w in enumerate(widths):
             row.cells[idx].width = w
     for ri, (label, value) in enumerate(info):
         lc, vc = table.cell(ri, 0), table.cell(ri, 1)
-        cover_cell_text(lc, label, 12.5, False, WD_ALIGN_PARAGRAPH.RIGHT)
-        cover_cell_text(vc, value, 12.5, False, WD_ALIGN_PARAGRAPH.LEFT)
-        vc.paragraphs[0].paragraph_format.left_indent = Cm(0.25)
+        cover_cell_text(lc, label, 13.5, False, WD_ALIGN_PARAGRAPH.RIGHT)
+        cover_cell_text(vc, value, 13.5, False, WD_ALIGN_PARAGRAPH.LEFT)
+        vc.paragraphs[0].paragraph_format.left_indent = Cm(0.0)
         cell_bottom_border(vc, "000000", 6)
 
     # 评分标准表
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(10)
+    p.paragraph_format.space_before = Pt(38)
     p.paragraph_format.space_after = Pt(2)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     # 用空段落只承担间距，不显示文字
@@ -357,24 +380,27 @@ def cover(doc):
     rubric.alignment = WD_TABLE_ALIGNMENT.CENTER
     rubric.autofit = False
     set_table_borders(rubric, "000000", 6)
-    widths = [Cm(5.0), Cm(4.0), Cm(4.0), Cm(3.0)]
+    widths = [Cm(6.2), Cm(3.4), Cm(3.2), Cm(3.2)]
+    for idx, w in enumerate(widths):
+        rubric.columns[idx].width = w
+    set_table_width(rubric, 16.0)
     for row in rubric.rows:
-        row.height = Cm(0.66)
+        row.height = Cm(0.681)
         row.height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
         for idx, w in enumerate(widths):
             row.cells[idx].width = w
     headers = ["评分标准", "各项标准满分", "学生得分", "总分"]
     for ci, text in enumerate(headers):
-        cover_cell_text(rubric.cell(0, ci), text, 10.5, True)
+        cover_cell_text(rubric.cell(0, ci), text, 9.5, True)
     for ri, (name, score) in enumerate(rows, start=1):
-        cover_cell_text(rubric.cell(ri, 0), name, 10.5, False)
-        cover_cell_text(rubric.cell(ri, 1), score, 10.5, False)
-        cover_cell_text(rubric.cell(ri, 2), "", 10.5, False)
+        cover_cell_text(rubric.cell(ri, 0), name, 9.0, False)
+        cover_cell_text(rubric.cell(ri, 1), score, 9.0, False)
+        cover_cell_text(rubric.cell(ri, 2), "", 9.0, False)
     # 总分列纵向合并（表头 + 6 个评分项）
     total_cell = rubric.cell(0, 3)
     for ri in range(1, len(rows) + 1):
         total_cell = total_cell.merge(rubric.cell(ri, 3))
-    cover_cell_text(total_cell, "总分", 10.5, True)
+    cover_cell_text(total_cell, "总分", 9.5, True)
     total_cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
     total_cell.paragraphs[0].paragraph_format.space_before = Pt(2)
 
@@ -383,17 +409,17 @@ def cover(doc):
     note_cell = rubric.cell(note_row, 0)
     for ci in range(1, 4):
         note_cell = note_cell.merge(rubric.cell(note_row, ci))
-    cover_cell_text(note_cell, "备注：如有大段抄袭或雷同文章均为不合格", 9.5, True, WD_ALIGN_PARAGRAPH.LEFT)
+    cover_cell_text(note_cell, "备注：如有大段抄袭或雷同文章均为不合格", 9.0, True, WD_ALIGN_PARAGRAPH.LEFT)
     note_cell.paragraphs[0].paragraph_format.left_indent = Cm(0.12)
 
     # 表下注
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(5)
+    p.paragraph_format.space_before = Pt(8)
     p.paragraph_format.space_after = Pt(0)
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.left_indent = Cm(0.1)
     r = p.add_run("注：评分标准和各项标准满分仅供教师参考")
-    set_run_font(r, BODY_FONT, 8.5, False, RGBColor(0, 0, 0))
+    set_run_font(r, BODY_FONT, 9.0, False, RGBColor(0, 0, 0))
 
 
 TOC_ENTRIES = [
@@ -583,10 +609,10 @@ def setup_doc():
     sec = doc.sections[0]
     sec.page_width = Cm(21.0)
     sec.page_height = Cm(29.7)
-    sec.top_margin = Cm(2.35)
-    sec.bottom_margin = Cm(2.15)
-    sec.left_margin = Cm(2.40)
-    sec.right_margin = Cm(2.20)
+    sec.top_margin = Cm(2.20)
+    sec.bottom_margin = Cm(2.20)
+    sec.left_margin = Cm(2.50)
+    sec.right_margin = Cm(2.50)
     sec.header_distance = Cm(1.15)
     sec.footer_distance = Cm(1.10)
 

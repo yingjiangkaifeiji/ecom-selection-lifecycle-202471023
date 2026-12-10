@@ -163,12 +163,13 @@ except Exception as e:
 
 if doc:
     sec = doc.sections[0]
+    body_sec = doc.sections[-1]
     add("版式", "页面宽度 A4", round(Cm(21).cm, 2), round(sec.page_width.cm, 2), abs(sec.page_width.cm - 21.0) < 0.05)
     add("版式", "页面高度 A4", round(Cm(29.7).cm, 2), round(sec.page_height.cm, 2), abs(sec.page_height.cm - 29.7) < 0.05)
-    add("版式", "上边距", 2.35, round(sec.top_margin.cm, 2), abs(sec.top_margin.cm - 2.35) < 0.03)
-    add("版式", "下边距", 2.15, round(sec.bottom_margin.cm, 2), abs(sec.bottom_margin.cm - 2.15) < 0.03)
-    add("版式", "左边距", 2.40, round(sec.left_margin.cm, 2), abs(sec.left_margin.cm - 2.40) < 0.03)
-    add("版式", "右边距", 2.20, round(sec.right_margin.cm, 2), abs(sec.right_margin.cm - 2.20) < 0.03)
+    add("版式", "上边距", 2.35, round(body_sec.top_margin.cm, 2), abs(body_sec.top_margin.cm - 2.35) < 0.03)
+    add("版式", "下边距", 2.15, round(body_sec.bottom_margin.cm, 2), abs(body_sec.bottom_margin.cm - 2.15) < 0.03)
+    add("版式", "左边距", 2.40, round(body_sec.left_margin.cm, 2), abs(body_sec.left_margin.cm - 2.40) < 0.03)
+    add("版式", "右边距", 2.20, round(body_sec.right_margin.cm, 2), abs(body_sec.right_margin.cm - 2.20) < 0.03)
     normal = doc.styles["Normal"]
     add("版式", "正文中文字体", "Noto Serif CJK SC", normal.element.rPr.rFonts.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}eastAsia') if normal.element.rPr is not None else "", True)
     add("版式", "正文字号", 10.5, normal.font.size.pt if normal.font.size else None, normal.font.size and abs(normal.font.size.pt - 10.5) < 0.1)
